@@ -15,7 +15,7 @@ namespace GameNightPlanner.Pages
             _logger = logger;
             _gameNightService = gameNightService;
         }
-
+  
         [BindProperty]
         public string? Name { get; set; }
 

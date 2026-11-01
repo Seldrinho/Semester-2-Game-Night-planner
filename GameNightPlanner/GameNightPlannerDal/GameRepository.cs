@@ -1,10 +1,11 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using GameNightPlannerLogic;
+using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using GameNightPlannerLogic;
 
 namespace GameNightPlannerDal
 {
@@ -12,9 +13,11 @@ namespace GameNightPlannerDal
     {
         private readonly string _connectionString;
 
-        public GameRepository(string connectionString)
+        public GameRepository(IConfiguration configuration)
         {
-            _connectionString = connectionString;
+            _connectionString = configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException(
+                    "Connection string was not found.");
         }
 
         public List<Game> GetAllGames()

@@ -4,30 +4,12 @@ var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorPages();
-builder.Services.AddScoped<IGameNightRepository>(serviceProvider =>
-{
-    var configuration = serviceProvider.GetRequiredService<IConfiguration>();
-
-    string connectionString =
-        configuration.GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException(
-            "Connection string was not found.");
-
-    return new GameNightRepository(connectionString);
-});
+builder.Services.AddScoped<IGameNightRepository, GameNightRepository>();
 builder.Services.AddScoped<GameNightService>();
-builder.Services.AddScoped<IGameRepository>(serviceProvider =>
-{
-    var configuration = serviceProvider.GetRequiredService<IConfiguration>();
-
-    string connectionString =
-        configuration.GetConnectionString("DefaultConnection")
-        ?? throw new InvalidOperationException(
-            "Connection string was not found.");
-
-    return new GameRepository(connectionString);
-});
+builder.Services.AddScoped<IGameRepository, GameRepository>();
 builder.Services.AddScoped<GameService>();
+builder.Services.AddScoped<IGameProposalRepository, GameProposalRepository>();
+builder.Services.AddScoped<GameProposalService>();
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.

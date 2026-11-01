@@ -1,5 +1,6 @@
 ﻿using GameNightPlannerLogic;
 using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,9 +13,11 @@ namespace GameNightPlannerDal
     {
         private readonly string _connectionString;
 
-        public GameNightRepository(string connectionString)
+        public GameNightRepository(IConfiguration configuration)
         {
-            _connectionString = connectionString;
+            _connectionString = configuration.GetConnectionString("DefaultConnection")
+                ?? throw new InvalidOperationException(
+                    "Connection string was not found.");
         }
         public bool IsUserMemberOfGroup(int userId, int groupId)
         {
