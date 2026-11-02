@@ -14,5 +14,14 @@ namespace GameNightPlannerLogic
         {
             _gameProposalRepository = gameProposalRepository;
         }
+
+        public void AddGameProposal(int gameNightId, int gameId)
+        {
+            if (_gameProposalRepository.GameProposalExists(gameNightId, gameId))
+            {
+                throw new InvalidOperationException("Game proposal already exists for this game night.");
+            }
+            _gameProposalRepository.AddGameProposal(gameNightId, gameId);
+        }
     }
 }

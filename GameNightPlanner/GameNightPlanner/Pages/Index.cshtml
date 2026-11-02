@@ -1,13 +1,10 @@
 ﻿@page
 @model IndexModel
 @{
-    ViewData["Title"] = "Home page";
+    ViewData["Title"] = "Create Game Night";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1>Create Game Night</h1>
 <div asp-validation-summary="All"></div>
 <form method="post">
 
@@ -30,5 +27,31 @@
         <label asp-for="VotingDeadline">Voting deadline</label>
         <input asp-for="VotingDeadline" type="datetime-local" />
     </div>
+    <hr />
+    <h3>Selected games</h3>
+
+    @if (Model.SelectedGames.Count == 0)
+    {
+        <p>No games selected yet.</p>
+    }
+    else
+    {
+        <ul>
+            @foreach (var game in Model.SelectedGames)
+            {
+                <li>@game.Name</li>
+            }
+        </ul>
+    }
+
+    @foreach (var gameId in Model.SelectedGameIds)
+    {
+        <input type="hidden" name="SelectedGameIds" value="@gameId" />
+    }
+
+    <button type="submit"
+            asp-page-handler="SelectGames">
+        Select Games
+    </button>
     <button type="submit">Create Game Night</button>
 </form>

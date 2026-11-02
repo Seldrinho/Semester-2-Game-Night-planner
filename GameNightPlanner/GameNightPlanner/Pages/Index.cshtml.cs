@@ -1,7 +1,8 @@
-using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Mvc.RazorPages;
 using GameNightPlannerDal;
 using GameNightPlannerLogic;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+using System.Text.Json;
 
 namespace GameNightPlanner.Pages
 {
@@ -9,11 +10,13 @@ namespace GameNightPlanner.Pages
     {
         private readonly ILogger<IndexModel> _logger;
         private readonly GameNightService _gameNightService;
+        private readonly GameService _gameService;
 
-        public IndexModel(ILogger<IndexModel> logger, GameNightService gameNightService)
+        public IndexModel(ILogger<IndexModel> logger, GameNightService gameNightService, GameService gameService)
         {
             _logger = logger;
             _gameNightService = gameNightService;
+            _gameService = gameService;
         }
   
         [BindProperty]
@@ -28,9 +31,59 @@ namespace GameNightPlanner.Pages
         [BindProperty]
         public DateTime VotingDeadline { get; set; }
 
+        [BindProperty]
+        public List<int> SelectedGameIds { get; set; } = new();
+
+        public List<Game> SelectedGames { get; set; } = new();
+
         public void OnGet()
         {
+            // Herstel de eerder ingevulde formuliergegevens.
+            Name = HttpContext.Session.GetString("GameNightName");
+            Description = HttpContext.Session.GetString("GameNightDescription");
 
+            if (DateTime.TryParse(
+                HttpContext.Session.GetString("ProposalDeadline"),
+                out DateTime proposalDeadline))
+            {
+                ProposalDeadline = proposalDeadline;
+            }
+
+            if (DateTime.TryParse(
+                HttpContext.Session.GetString("VotingDeadline"),
+                out DateTime votingDeadline))
+            {
+                VotingDeadline = votingDeadline;
+            }
+
+            // Haal de geselecteerde game-ID's op.
+            string? savedIds = HttpContext.Session.GetString("SelectedGameIds");
+
+            if (!string.IsNullOrEmpty(savedIds))
+            {
+                SelectedGameIds =
+                    JsonSerializer.Deserialize<List<int>>(savedIds) ?? new();
+            }
+
+            // Haal de bijbehorende games uit de database.
+            List<Game> allGames = _gameService.GetAllGames();
+
+            SelectedGames = allGames
+                .Where(game => SelectedGameIds.Contains(game.Id))
+                .ToList();
+        }
+
+        public IActionResult OnPostSelectGames()
+        {
+            // Bewaar de ingevulde gegevens tijdelijk.
+            HttpContext.Session.SetString("GameNightName", Name ?? "");
+            HttpContext.Session.SetString("GameNightDescription", Description ?? "");
+            HttpContext.Session.SetString(
+                "ProposalDeadline", ProposalDeadline.ToString("O"));
+            HttpContext.Session.SetString(
+                "VotingDeadline", VotingDeadline.ToString("O"));
+
+            return RedirectToPage("/GameCatalogue");
         }
 
         public void OnPost()
@@ -51,7 +104,7 @@ namespace GameNightPlanner.Pages
                     1  // Hardcoded for now
                 );
 
-                _gameNightService.CreateGameNight(gameNight);
+                _gameNightService.CreateGameNight(gameNight, SelectedGameIds);
             }
             catch (ArgumentException ex)
             {

@@ -23,7 +23,7 @@ namespace GameNightPlannerDal
         {
             return userId == 1 && groupId == 1; //Hardcoded for now
         }
-        public void Add(GameNight gameNight)
+        public int Add(GameNight gameNight)
         {
             using SqlConnection connection = new SqlConnection(_connectionString);
 
@@ -39,6 +39,7 @@ namespace GameNightPlannerDal
             Groupid,
             OrganizerUserid
         )
+        OUTPUT INSERTED.Id
         VALUES
         (
             @Title,
@@ -59,7 +60,9 @@ namespace GameNightPlannerDal
             command.Parameters.AddWithValue("@GroupId", gameNight.GroupId);
             command.Parameters.AddWithValue("@OrganizerUserId", gameNight.OrganiserId);
 
-            command.ExecuteNonQuery();
+            int gameNightId = Convert.ToInt32(command.ExecuteScalar());
+
+            return gameNightId;
         }
     }
 }
