@@ -18,7 +18,8 @@ namespace GameNightPlanner.Pages
             _gameNightService = gameNightService;
             _gameService = gameService;
         }
-  
+
+        //TODO: Voeg betere validatie toe in de index zelf.
         [BindProperty]
         public string? Name { get; set; }
 
@@ -93,6 +94,8 @@ namespace GameNightPlanner.Pages
                 return;
             }
 
+            // TODO: Haal de Id van de ingelogde gebruiker op in plaats van een hardcoded waarde.
+            // TODO: Haal de Id van de geselecteerde groep op in plaats van een hardcoded waarde.
             try
             {
                 var gameNight = new GameNight(

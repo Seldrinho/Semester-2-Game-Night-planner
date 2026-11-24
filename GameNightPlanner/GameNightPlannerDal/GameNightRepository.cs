@@ -19,6 +19,7 @@ namespace GameNightPlannerDal
                 ?? throw new InvalidOperationException(
                     "Connection string was not found.");
         }
+        //TODO: Check dit goed met echte data en verplaats het naar de juiste plek. Dit is een tijdelijke implementatie.
         public bool IsUserMemberOfGroup(int userId, int groupId)
         {
             return userId == 1 && groupId == 1; //Hardcoded for now
