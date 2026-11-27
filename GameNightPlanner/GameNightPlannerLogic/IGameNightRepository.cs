@@ -10,6 +10,6 @@ namespace GameNightPlannerLogic
     {
         bool IsUserMemberOfGroup(int userId, int groupId);
 
-        int Add(GameNight gameNight);
+        int Add(GameNight gameNight, List<int> gameIds);
     }
 }

@@ -87,6 +87,7 @@ namespace GameNightPlanner.Pages
             return RedirectToPage("/GameCatalogue");
         }
 
+        //TODO: Laat de gebruiker weten dat de game night succesvol is aangemaakt.
         public void OnPost()
         {
             if (!ModelState.IsValid)

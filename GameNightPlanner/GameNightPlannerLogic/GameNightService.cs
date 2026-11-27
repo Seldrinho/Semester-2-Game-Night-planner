@@ -9,12 +9,10 @@ namespace GameNightPlannerLogic
     public class GameNightService
     {
         private readonly IGameNightRepository _gameNightRepository;
-        private readonly GameProposalService _gameProposalService;
 
         public GameNightService(IGameNightRepository gameNightRepository, GameProposalService gameProposalService)
         {
             _gameNightRepository = gameNightRepository;
-            _gameProposalService = gameProposalService;
         }
 
         public int CreateGameNight(GameNight gameNight, List<int> selectedGameIds)
@@ -37,13 +35,7 @@ namespace GameNightPlannerLogic
             {
                 throw new UnauthorizedAccessException("User is not a member of the group.");
             }
-            int gameNightId = _gameNightRepository.Add(gameNight);
-
-            foreach (int gameId in selectedGameIds)
-            {
-                _gameProposalService.AddGameProposal(gameNightId, gameId);
-            }
-            return gameNightId;
+            return _gameNightRepository.Add(gameNight, selectedGameIds);
         }
 
         
