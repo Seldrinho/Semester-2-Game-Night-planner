@@ -10,7 +10,7 @@ namespace GameNightPlannerLogic
     {
         private readonly IGameNightRepository _gameNightRepository;
 
-        public GameNightService(IGameNightRepository gameNightRepository, GameProposalService gameProposalService)
+        public GameNightService(IGameNightRepository gameNightRepository)
         {
             _gameNightRepository = gameNightRepository;
         }

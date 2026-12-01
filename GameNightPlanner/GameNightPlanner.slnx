@@ -2,4 +2,5 @@
   <Project Path="GameNightPlanner/GameNightPlannerUI.csproj" />
   <Project Path="GameNightPlannerDal/GameNightPlannerDal.csproj" />
   <Project Path="GameNightPlannerLogic/GameNightPlannerLogic.csproj" />
+  <Project Path="GameNightPlannerTest/GameNightPlannerTest.csproj" Id="d043e4bc-f8de-4534-98af-88c9376b0ce2" />
 </Solution>
