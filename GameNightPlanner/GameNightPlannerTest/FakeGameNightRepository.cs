@@ -10,6 +10,10 @@ namespace GameNightPlannerTest
 
         public List<int> AddedGameIds { get; private set; } = new();
 
+        public List<GameNight> GameNightsToReturn { get; set; } = new();
+
+        public List<GameNight> GetAllForUser(int userId) => GameNightsToReturn;
+
         public bool IsUserMemberOfGroup(int userId, int groupId)
         {
             return IsMember;

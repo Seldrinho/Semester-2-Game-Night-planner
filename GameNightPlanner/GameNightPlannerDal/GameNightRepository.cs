@@ -90,5 +90,52 @@ namespace GameNightPlannerDal
                 throw;
             }
         }
+        public List<GameNight> GetAllForUser(int userId)
+        {
+            List<GameNight> gameNights = new List<GameNight>();
+
+            string query = """  
+            SELECT
+                gn.id,
+                gn.title,
+                gn.description,
+                gn.proposalDeadline,
+                gn.votingDeadline,
+                gn.OrganizerUserid,
+                gn.Groupid
+            FROM GameNight gn
+            INNER JOIN User_Group ug ON gn.Groupid = ug.Groupid
+            WHERE ug.Userid = @UserId
+            ORDER BY gn.proposalDeadline ASC
+            """;
+
+            using SqlConnection connection = new SqlConnection(_connectionString);
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@UserId", userId);
+
+            connection.Open();
+
+            using SqlDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                GameNight gameNight = new GameNight(
+                    reader.GetString(reader.GetOrdinal("title")),
+                    reader.IsDBNull(reader.GetOrdinal("description"))
+                        ? null
+                        : reader.GetString(reader.GetOrdinal("description")),
+                    reader.GetDateTime(reader.GetOrdinal("proposalDeadline")),
+                    reader.GetDateTime(reader.GetOrdinal("votingDeadline")),
+                    reader.GetInt32(reader.GetOrdinal("OrganizerUserid")),
+                    reader.GetInt32(reader.GetOrdinal("Groupid")),
+                    reader.GetInt32(reader.GetOrdinal("id"))
+                );
+
+                gameNights.Add(gameNight);
+            }
+
+            return gameNights;
+        }
     }
 }

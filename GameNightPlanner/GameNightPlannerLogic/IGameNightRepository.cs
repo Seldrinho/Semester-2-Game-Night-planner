@@ -11,5 +11,7 @@ namespace GameNightPlannerLogic
         bool IsUserMemberOfGroup(int userId, int groupId);
 
         int Add(GameNight gameNight, List<int> gameIds);
+
+        List<GameNight> GetAllForUser(int userId);
     }
 }

@@ -17,6 +17,12 @@ namespace GameNightPlannerLogic
 
         public int CreateGameNight(GameNight gameNight, List<int> selectedGameIds)
         {
+            if (gameNight.ProposalDeadline <= DateTime.Now || gameNight.VotingDeadline <= DateTime.Now)
+            {
+                throw new ArgumentException(
+                    "Game Night deadlines must be in the future.");
+            }
+
             // Controleer of minimaal één game geselecteerd is.
             if (selectedGameIds == null || selectedGameIds.Count == 0)
             {
@@ -38,6 +44,11 @@ namespace GameNightPlannerLogic
             return _gameNightRepository.Add(gameNight, selectedGameIds);
         }
 
-        
+        public List<GameNight> GetGameNightsForUser(int userId)
+        {
+            return _gameNightRepository.GetAllForUser(userId);
+        }
+
+
     }
 }
