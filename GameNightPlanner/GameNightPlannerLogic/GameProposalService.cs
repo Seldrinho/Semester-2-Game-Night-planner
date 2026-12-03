@@ -9,19 +9,51 @@ namespace GameNightPlannerLogic
     public class GameProposalService
     {
         private readonly IGameProposalRepository _gameProposalRepository;
+        private readonly IGameNightRepository _gameNightRepository;
 
-        public GameProposalService(IGameProposalRepository gameProposalRepository)
+        public GameProposalService(IGameProposalRepository gameProposalRepository, IGameNightRepository gameNightRepository)
         {
             _gameProposalRepository = gameProposalRepository;
+            _gameNightRepository = gameNightRepository;
         }
 
-        public void AddGameProposal(int gameNightId, int gameId)
+        public void AddGameProposals(int gameNightId, List<int> gameIds, int userId)
         {
-            if (_gameProposalRepository.GameProposalExists(gameNightId, gameId))
+            GameNight? gameNight = _gameNightRepository.GetByIdForUser(gameNightId, userId);
+
+            if (gameNight == null)
             {
-                throw new InvalidOperationException("Game proposal already exists for this game night.");
+                throw new UnauthorizedAccessException("You do not have access to this game night.");
             }
-            _gameProposalRepository.AddGameProposal(gameNightId, gameId);
+
+            if (DateTime.Now > gameNight.ProposalDeadline)
+            {
+                throw new InvalidOperationException("The proposal deadline has passed.");
+            }
+
+            if (gameIds == null || gameIds.Count == 0)
+            {
+                throw new InvalidOperationException("Select at least one game.");
+            }
+
+            if (gameIds.Distinct().Count() != gameIds.Count)
+            {
+                throw new InvalidOperationException("A game cannot be selected more than once.");
+            }
+
+            // Validate all games before inserting any, so a failure doesn't leave a half-saved selection.
+            foreach (int gameId in gameIds)
+            {
+                if (_gameProposalRepository.GameProposalExists(gameNightId, gameId))
+                {
+                    throw new InvalidOperationException("One of the selected games has already been proposed.");
+                }
+            }
+
+            foreach (int gameId in gameIds)
+            {
+                _gameProposalRepository.AddGameProposal(gameNightId, gameId);
+            }
         }
     }
 }

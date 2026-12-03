@@ -12,7 +12,15 @@ namespace GameNightPlannerTest
 
         public List<GameNight> GameNightsToReturn { get; set; } = new();
 
+        public GameNight? GameNightToReturn { get; set; }
+
+        public List<int> GameIdsToReturn { get; set; } = new();
+
         public List<GameNight> GetAllForUser(int userId) => GameNightsToReturn;
+
+        public GameNight? GetByIdForUser(int gameNightId, int userId) => GameNightToReturn;
+
+        public List<int> GetGameIdsForGameNight(int gameNightId) => GameIdsToReturn;
 
         public bool IsUserMemberOfGroup(int userId, int groupId)
         {

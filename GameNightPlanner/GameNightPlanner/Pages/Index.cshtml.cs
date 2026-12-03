@@ -1,4 +1,3 @@
-using GameNightPlannerDal;
 using GameNightPlannerLogic;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;

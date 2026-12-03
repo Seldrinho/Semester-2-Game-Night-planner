@@ -1,0 +1,47 @@
+﻿@page "{id:int}"
+@model GameNightPlannerUI.Pages.GameNightDetailsModel
+@{
+    ViewData["Title"] = Model.GameNight.Name;
+}
+
+<a asp-page="/GameNightOverview">&larr; Back to game night overview</a>
+
+<h1>@Model.GameNight.Name</h1>
+
+@if (!string.IsNullOrWhiteSpace(Model.GameNight.Description))
+{
+    <p>@Model.GameNight.Description</p>
+}
+
+<p>Proposal deadline: @Model.GameNight.ProposalDeadline.ToString("dd-MM-yyyy HH:mm")</p>
+<p>Voting deadline: @Model.GameNight.VotingDeadline.ToString("dd-MM-yyyy HH:mm")</p>
+
+<hr />
+<h3>Games</h3>
+
+@if (Model.Games.Count == 0)
+{
+    <p>No games selected for this game night.</p>
+}
+else
+{
+    <div class="game-list">
+        @foreach (var game in Model.Games)
+        {
+            <div class="game-card">
+                <strong>@game.Name</strong>
+                <p>@game.Genre · @game.Platform · @game.EstimatedDuration min</p>
+                <p>Players: @game.MinPlayers - @game.MaxPlayers</p>
+            </div>
+        }
+    </div>
+}
+
+<hr />
+<h3>Propose a game</h3>
+
+
+<a asp-page="/GameCatalogue" asp-route-gameNightId="@Model.GameNight.Id"
+       class="btn btn-primary">
+        Propose games
+</a>

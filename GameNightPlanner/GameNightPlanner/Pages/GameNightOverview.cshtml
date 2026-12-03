@@ -14,17 +14,20 @@ else
     <div class="game-night-list">
         @foreach (var gameNight in Model.GameNights)
         {
-            <div class="game-night-card">
-                <h3>@gameNight.Name</h3>
+            <a asp-page="/GameNightDetails" asp-route-id="@gameNight.Id"
+               class="text-decoration-none text-dark">
+                <div class="game-night-card">
+                    <h3>@gameNight.Name</h3>
 
-                @if (!string.IsNullOrWhiteSpace(gameNight.Description))
-                {
-                    <p>@gameNight.Description</p>
-                }
+                    @if (!string.IsNullOrWhiteSpace(gameNight.Description))
+                    {
+                        <p>@gameNight.Description</p>
+                    }
 
-                <p>Proposal deadline: @gameNight.ProposalDeadline.ToString("dd-MM-yyyy HH:mm")</p>
-                <p>Voting deadline: @gameNight.VotingDeadline.ToString("dd-MM-yyyy HH:mm")</p>
-            </div>
+                    <p>Proposal deadline: @gameNight.ProposalDeadline.ToString("dd-MM-yyyy HH:mm")</p>
+                    <p>Voting deadline: @gameNight.VotingDeadline.ToString("dd-MM-yyyy HH:mm")</p>
+                </div>
+            </a>
         }
     </div>
 }

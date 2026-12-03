@@ -49,6 +49,14 @@ namespace GameNightPlannerLogic
             return _gameNightRepository.GetAllForUser(userId);
         }
 
+        public GameNight? GetGameNightForUser(int gameNightId, int userId)
+        {
+            return _gameNightRepository.GetByIdForUser(gameNightId, userId);
+        }
 
+        public List<int> GetGameIdsForGameNight(int gameNightId)
+        {
+            return _gameNightRepository.GetGameIdsForGameNight(gameNightId);
+        }
     }
 }

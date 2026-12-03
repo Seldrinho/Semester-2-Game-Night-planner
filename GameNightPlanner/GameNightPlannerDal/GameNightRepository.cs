@@ -137,5 +137,73 @@ namespace GameNightPlannerDal
 
             return gameNights;
         }
+
+        public GameNight? GetByIdForUser(int gameNightId, int userId)
+        {
+            string query = """
+            SELECT
+                gn.id,
+                gn.title,
+                gn.description,
+                gn.proposalDeadline,
+                gn.votingDeadline,
+                gn.OrganizerUserid,
+                gn.Groupid
+            FROM GameNight gn
+            INNER JOIN User_Group ug ON gn.Groupid = ug.Groupid
+            WHERE gn.id = @GameNightId
+            AND ug.Userid = @UserId
+            """;
+
+            using SqlConnection connection = new SqlConnection(_connectionString);
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@GameNightId", gameNightId);
+            command.Parameters.AddWithValue("@UserId", userId);
+
+            connection.Open();
+
+            using SqlDataReader reader = command.ExecuteReader();
+
+            if (!reader.Read())
+            {
+                return null;
+            }
+
+            return new GameNight(
+                reader.GetString(reader.GetOrdinal("title")),
+                reader.IsDBNull(reader.GetOrdinal("description"))
+                    ? null
+                    : reader.GetString(reader.GetOrdinal("description")),
+                reader.GetDateTime(reader.GetOrdinal("proposalDeadline")),
+                reader.GetDateTime(reader.GetOrdinal("votingDeadline")),
+                reader.GetInt32(reader.GetOrdinal("OrganizerUserid")),
+                reader.GetInt32(reader.GetOrdinal("Groupid")),
+                reader.GetInt32(reader.GetOrdinal("id"))
+            );
+        }
+
+        public List<int> GetGameIdsForGameNight(int gameNightId)
+        {
+            List<int> gameIds = new List<int>();
+
+            string query = "SELECT GameId FROM GameNight_Game WHERE GameNightId = @GameNightId";
+
+            using SqlConnection connection = new SqlConnection(_connectionString);
+            using SqlCommand command = new SqlCommand(query, connection);
+
+            command.Parameters.AddWithValue("@GameNightId", gameNightId);
+
+            connection.Open();
+
+            using SqlDataReader reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                gameIds.Add(reader.GetInt32(0));
+            }
+
+            return gameIds;
+        }
     }
 }

@@ -13,5 +13,9 @@ namespace GameNightPlannerLogic
         int Add(GameNight gameNight, List<int> gameIds);
 
         List<GameNight> GetAllForUser(int userId);
+
+        GameNight? GetByIdForUser(int gameNightId, int userId);
+
+        List<int> GetGameIdsForGameNight(int gameNightId);
     }
 }

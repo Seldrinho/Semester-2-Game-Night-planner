@@ -5,13 +5,17 @@
 }
 <h1>Gamecatalogus</h1>
 
+<div asp-validation-summary="All" class="text-danger"></div>
+
 @if (Model.Games.Count == 0)
 {
-    <p>Er zijn nog geen games beschikbaar.</p>
+    <p>Er zijn geen games beschikbaar.</p>
 }
 else
 {
     <form method="post" asp-page-handler="SaveSelection">
+
+        <input type="hidden" asp-for="GameNightId" />
 
         <div class="game-list">
             @foreach (var game in Model.Games)
@@ -31,6 +35,8 @@ else
             }
         </div>
 
-        <button type="submit">Games toevoegen</button>
+        <button type="submit">
+            @(Model.IsProposalMode ? "Propose games" : "Games toevoegen")
+        </button>
     </form>
 }
